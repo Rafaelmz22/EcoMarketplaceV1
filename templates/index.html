@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMarket - Marketplace Sostenible</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">Eco<span>Market</span></div>
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Productos</a>
+            <a href="#">Categorias</a>
+            <a href="#">Vendedores</a>
+            <a href="#">Nosotros</a>
+            <a href="#" class="nav-btn">Ingresar</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">🌿 Marketplace 100% Sostenible</div>
+        <h1>Compra con <span>proposito</span>,<br>vive con conciencia</h1>
+        <p>Descubre productos ecologicos, artesanales y sostenibles de vendedores comprometidos con el planeta.</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn-primary">Explorar productos</a>
+            <a href="#" class="btn-secondary">Ser vendedor</a>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-item">
+            <strong>+1,200</strong>
+            <span>Productos ecologicos</span>
+        </div>
+        <div class="stat-item">
+            <strong>+340</strong>
+            <span>Vendedores verificados</span>
+        </div>
+        <div class="stat-item">
+            <strong>+8,500</strong>
+            <span>Compradores activos</span>
+        </div>
+        <div class="stat-item">
+            <strong>100%</strong>
+            <span>Carbono compensado</span>
+        </div>
+    </div>
+
+    <!-- CATEGORIAS -->
+    <div class="section">
+        <div class="section-title">
+            <h2>Explora por categoria</h2>
+            <p>Encuentra exactamente lo que buscas</p>
+        </div>
+        <div class="categories">
+            <a href="#" class="category-card">
+                <div class="category-icon">🥦</div>
+                <h3>Alimentos</h3>
+                <small>320 productos</small>
+            </a>
+            <a href="#" class="category-card">
+                <div class="category-icon">👗</div>
+                <h3>Ropa</h3>
+                <small>210 productos</small>
+            </a>
+            <a href="#" class="category-card">
+                <div class="category-icon">🏠</div>
+                <h3>Hogar</h3>
+                <small>185 productos</small>
+            </a>
+            <a href="#" class="category-card">
+                <div class="category-icon">🌸</div>
+                <h3>Cuidado personal</h3>
+                <small>140 productos</small>
+            </a>
+            <a href="#" class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3>Artesanias</h3>
+                <small>97 productos</small>
+            </a>
+        </div>
+    </div>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <div class="section" style="padding-top:0">
+        <div class="section-title">
+            <h2>Productos destacados</h2>
+            <p>Seleccionados por nuestra comunidad</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img green">🫙</div>
+                <div class="product-info">
+                    <span class="product-tag">Alimentos</span>
+                    <h3>Miel organica artesanal</h3>
+                    <p>500g · Producida localmente sin pesticidas</p>
+                    <div class="product-footer">
+                        <span class="price">$12.99</span>
+                        <button class="add-btn">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img teal">🧴</div>
+                <div class="product-info">
+                    <span class="product-tag">Cuidado personal</span>
+                    <h3>Shampoo solido natural</h3>
+                    <p>Sin plastico · Ingredientes 100% naturales</p>
+                    <div class="product-footer">
+                        <span class="price">$8.50</span>
+                        <button class="add-btn">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img lime">🕯️</div>
+                <div class="product-info">
+                    <span class="product-tag">Hogar</span>
+                    <h3>Velas de cera de abeja</h3>
+                    <p>Pack x3 · Aromaterapia natural</p>
+                    <div class="product-footer">
+                        <span class="price">$15.00</span>
+                        <button class="add-btn">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner">
+        <h2>Tienes productos sostenibles?</h2>
+        <p>Unete a nuestra comunidad de vendedores y llega a miles de compradores conscientes.</p>
+        <div class="cta-buttons">
+            <a href="#" class="cta-btn">Registrarme como vendedor</a>
+            <a href="#" class="cta-btn-outline">Saber mas</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>EcoMarket</span> · Todos los derechos reservados · Hecho con 🌿 para el planeta</p>
+    </footer>
+
+</body>
+</html>
