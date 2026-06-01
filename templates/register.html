@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - EcoMarket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">Eco<span>Market</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('index') }}#categorias">Categorias</a>
+            <a href="{{ url_for('index') }}#productos-destacados">Productos</a>
+            <a href="{{ url_for('vendedores') }}">Vendedores</a>
+            <a href="{{ url_for('nosotros') }}">Nosotros</a>
+            {% if session.get('user') %}
+            <div style="position:relative;">
+                <a href="#" id="userBtn" class="nav-btn" style="display:block;margin-top:3px;">{{ session.get('user_name') or session.get('user').split('@')[0] }}</a>
+                <div id="userDropdown" style="position:absolute;right:0;top:52px;display:none;background:transparent;padding:6px;border-radius:8px;z-index:2000;">
+                    <div style="background:white;padding:8px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12);min-width:140px;text-align:center;">
+                        <form method="post" action="{{ url_for('logout') }}">
+                            <button type="submit" class="nav-btn logout-btn" style="width:100%;padding:8px 12px;border-radius:8px;">Cerrar sesión</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="nav-btn">Ingresar</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section class="section" style="max-width:600px; margin:60px auto;padding:40px;background:white;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+        <h2 style="text-align:center;margin-bottom:18px;color:#1a3a1a;">Crear cuenta</h2>
+        {% if error %}
+        <div style="background:#ffebee;color:#b71c1c;padding:10px 14px;border-radius:8px;margin-bottom:12px;text-align:center;">{{ error }}</div>
+        {% endif %}
+        <form method="post" id="registerForm">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <input type="text" name="name" placeholder="Nombre" required value="{{ name }}" style="padding:12px 14px;border-radius:8px;border:1px solid #e0e0e0;font-size:1rem;" />
+                <input type="email" name="email" placeholder="Correo electrónico" required value="{{ email }}" style="padding:12px 14px;border-radius:8px;border:1px solid #e0e0e0;font-size:1rem;" />
+                <div style="position:relative;">
+                    <input type="password" id="password" name="password" placeholder="Contraseña" required style="width:100%;padding:12px 14px;border-radius:8px;border:1px solid #e0e0e0;font-size:1rem;" />
+                    <button type="button" id="togglePwd" style="position:absolute;right:10px;top:13.5px;background:transparent;border:none;cursor:pointer;color:#4caf50;">Mostrar</button>
+                </div>
+                <input type="password" name="confirm" placeholder="Confirmar contraseña" required style="padding:12px 14px;border-radius:8px;border:1px solid #e0e0e0;font-size:1rem;" />
+                <button type="submit" class="btn-primary" id="registerBtn">Registrarme</button>
+            </div>
+        </form>
+        <p style="text-align:center;margin-top:14px;color:#5a7a5a;">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Ingresar</a></p>
+    </section>
+
+<script>
+// Toggle dropdown
+['userBtn','userDropdown'].forEach(function(id){ if(document.getElementById(id)){ /* noop to ensure elements exist */ }});
+var btn = document.getElementById('userBtn');
+if(btn){
+    btn.addEventListener('click', function(){
+        var dd = document.getElementById('userDropdown');
+        if(dd.style.display === 'none' || dd.style.display === '') dd.style.display = 'block'; else dd.style.display = 'none';
+    });
+}
+
+// Toggle password visibility
+var toggle = document.getElementById('togglePwd');
+if(toggle){
+    toggle.addEventListener('click', function(){
+        var p = document.getElementById('password');
+        if(p.type === 'password'){ p.type = 'text'; toggle.textContent = 'Ocultar'; } else { p.type = 'password'; toggle.textContent = 'Mostrar'; }
+    });
+}
+
+// Disable submit while processing
+var form = document.getElementById('registerForm');
+if(form){
+    form.addEventListener('submit', function(){ document.getElementById('registerBtn').disabled = true; document.getElementById('registerBtn').textContent = 'Registrando...'; });
+}
+</script>
+
+</body>
+</html>

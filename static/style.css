@@ -8,6 +8,7 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f0f7f0;
     color: #2d4a2d;
+    scroll-behavior: smooth;
 }
 
 /* NAVBAR */

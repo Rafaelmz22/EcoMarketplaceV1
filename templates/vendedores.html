@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendedores - EcoMarket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .vendors-hero {
+            background: linear-gradient(135deg, #1a3a1a 0%, #2e6b2e 50%, #4caf50 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .vendors-hero h1 { font-size: 2.8rem; margin-bottom: 16px; }
+        .vendors-hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; opacity: 0.9; }
+        
+        .beta-banner {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            color: #e65100;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .vendors-content { max-width: 1200px; margin: 60px auto; padding: 0 40px; }
+        .vendors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        
+        .vendor-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid #e8f5e9;
+        }
+        
+        .vendor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(76,175,80,0.2);
+            border-color: #4caf50;
+        }
+        
+        .vendor-avatar {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #81c784, #4caf50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .vendor-info {
+            padding: 20px;
+        }
+        
+        .vendor-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a3a1a;
+            margin-bottom: 6px;
+        }
+        
+        .vendor-category {
+            font-size: 0.85rem;
+            color: #4caf50;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .vendor-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: #5a7a5a;
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .vendor-products {
+            font-size: 0.85rem;
+            color: #5a7a5a;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e8f5e9;
+        }
+        
+        .vendor-btn {
+            width: 100%;
+            padding: 10px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .vendor-btn:hover {
+            background: #388e3c;
+        }
+        
+        .vendor-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">Eco<span>Market</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}#inicio">Inicio</a>
+            <a href="{{ url_for('index') }}#categorias">Categorias</a>
+            <a href="{{ url_for('index') }}#productos-destacados">Productos</a>
+            <a href="{{ url_for('vendedores') }}">Vendedores</a>
+            <a href="{{ url_for('nosotros') }}">Nosotros</a>
+            <a href="{{ url_for('carrito') }}" class="nav-btn carrito-btn">🛒 Carrito (0)</a>
+            {% if session.get('user') %}
+            <div style="position:relative;">
+                <a href="#" id="userBtn" class="nav-btn" style="display:block;margin-top:3px;">{{ session.get('user_name') or session.get('user').split('@')[0] }}</a>
+                <div id="userDropdown" style="position:absolute;right:0;top:52px;display:none;background:transparent;padding:6px;border-radius:8px;z-index:2000;">
+                    <div style="background:white;padding:8px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12);min-width:140px;text-align:center;">
+                        <form method="post" action="{{ url_for('logout') }}">
+                            <button type="submit" class="nav-btn logout-btn" style="width:100%;padding:8px 12px;border-radius:8px;">Cerrar sesión</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="nav-btn">Ingresar</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="vendors-hero">
+        <h1>Nuestros Vendedores</h1>
+        <p>Conoce a los emprendedores comprometidos con la sostenibilidad que forman parte de EcoMarket</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="vendors-content">
+        
+        <div class="beta-banner">
+            🚀 Esta sección está en fase beta. Los perfiles de vendedores se expandirán pronto con más funcionalidades.
+        </div>
+
+        <div class="vendors-grid">
+            <!-- Vendor 1 -->
+            <div class="vendor-card">
+                <div class="vendor-avatar">🌱</div>
+                <div class="vendor-info">
+                    <div class="vendor-name">Verde Orgánico <span class="vendor-badge">Verificado</span></div>
+                    <div class="vendor-category">Alimentos Orgánicos</div>
+                    <div class="vendor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(234)</span>
+                    </div>
+                    <div class="vendor-products">12 productos activos</div>
+                    <a href="{{ url_for('tienda', vendor_id='verde-organico') }}" class="vendor-btn" style="display:block;text-decoration:none;text-align:center;">Ver productos</a>
+                </div>
+            </div>
+
+            <!-- Vendor 2 -->
+            <div class="vendor-card">
+                <div class="vendor-avatar">🧴</div>
+                <div class="vendor-info">
+                    <div class="vendor-name">Belleza Natural <span class="vendor-badge">Verificado</span></div>
+                    <div class="vendor-category">Cuidado Personal</div>
+                    <div class="vendor-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span>(189)</span>
+                    </div>
+                    <div class="vendor-products">18 productos activos</div>
+                    <a href="{{ url_for('tienda', vendor_id='belleza-natural') }}" class="vendor-btn" style="display:block;text-decoration:none;text-align:center;">Ver productos</a>
+                </div>
+            </div>
+
+            <!-- Vendor 3 -->
+            <div class="vendor-card">
+                <div class="vendor-avatar">🏠</div>
+                <div class="vendor-info">
+                    <div class="vendor-name">Hogar Eco <span class="vendor-badge">Verificado</span></div>
+                    <div class="vendor-category">Artículos para el Hogar</div>
+                    <div class="vendor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(312)</span>
+                    </div>
+                    <div class="vendor-products">24 productos activos</div>
+                    <a href="{{ url_for('tienda', vendor_id='hogar-eco') }}" class="vendor-btn" style="display:block;text-decoration:none;text-align:center;">Ver productos</a>
+                </div>
+            </div>
+
+            <!-- Vendor 4 -->
+            <div class="vendor-card">
+                <div class="vendor-avatar">🎨</div>
+                <div class="vendor-info">
+                    <div class="vendor-name">Artesanías del Sur <span class="vendor-badge">Verificado</span></div>
+                    <div class="vendor-category">Artesanías</div>
+                    <div class="vendor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(156)</span>
+                    </div>
+                    <div class="vendor-products">31 productos activos</div>
+                    <a href="{{ url_for('tienda', vendor_id='artesanias-del-sur') }}" class="vendor-btn" style="display:block;text-decoration:none;text-align:center;">Ver productos</a>
+                </div>
+            </div>
+
+            <!-- Vendor 5 -->
+            <div class="vendor-card">
+                <div class="vendor-avatar">☕</div>
+                <div class="vendor-info">
+                    <div class="vendor-name">Café Sostenible <span class="vendor-badge">Nuevo</span></div>
+                    <div class="vendor-category">Alimentos Especiales</div>
+                    <div class="vendor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(45)</span>
+                    </div>
+                    <div class="vendor-products">8 productos activos</div>
+                    <a href="{{ url_for('tienda', vendor_id='cafe-sostenible') }}" class="vendor-btn" style="display:block;text-decoration:none;text-align:center;">Ver productos</a>
+                </div>
+            </div>
+
+            <!-- Vendor 6 -->
+            <div class="vendor-card">
+                <div class="vendor-avatar">👗</div>
+                <div class="vendor-info">
+                    <div class="vendor-name">Moda Ética <span class="vendor-badge">Verificado</span></div>
+                    <div class="vendor-category">Ropa y Accesorios</div>
+                    <div class="vendor-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span>(267)</span>
+                    </div>
+                    <div class="vendor-products">42 productos activos</div>
+                    <a href="{{ url_for('tienda', vendor_id='moda-etica') }}" class="vendor-btn" style="display:block;text-decoration:none;text-align:center;">Ver productos</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-top:60px;padding:40px;background:#e8f5e9;border-radius:12px;">
+            <h3 style="color:#1a3a1a;margin-bottom:12px;">¿Eres un vendedor?</h3>
+            <p style="color:#5a7a5a;margin-bottom:20px;">Únete a nuestra comunidad de emprendedores sostenibles</p>
+            <a href="{{ url_for('registro_vendedor') if 'registro_vendedor' in get_flashed_messages()|string else '#' }}" class="btn-primary" style="text-decoration:none;display:inline-block;">Registrate como vendedor (próximamente)</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>EcoMarket</span> · Todos los derechos reservados · Hecho con 🌿 para el planeta</p>
+    </footer>
+
+<script src="{{ url_for('static', filename='carrito.js') }}"></script>
+<script>
+var btn = document.getElementById('userBtn');
+if(btn){
+  btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); var dd=document.getElementById('userDropdown'); if(dd) dd.style.display=(dd.style.display==='block')?'none':'block'; });
+  document.addEventListener('click', function(){ var dd=document.getElementById('userDropdown'); if(dd) dd.style.display='none'; });
+}
+</script>
+
+</body>
+</html>

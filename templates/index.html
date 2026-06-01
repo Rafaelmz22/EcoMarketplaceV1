@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoMarket - Marketplace Sostenible</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='carrito.js') }}"></script>
 </head>
 <body>
 
@@ -12,22 +13,50 @@
     <nav>
         <div class="nav-logo">Eco<span>Market</span></div>
         <div class="nav-links">
-            <a href="#">Inicio</a>
-            <a href="#">Productos</a>
-            <a href="#">Categorias</a>
-            <a href="#">Vendedores</a>
-            <a href="#">Nosotros</a>
-            <a href="#" class="nav-btn">Ingresar</a>
+            <a href="#inicio">Inicio</a>
+            <a href="#categorias">Categorias</a>
+            <a href="#productos-destacados">Productos</a>
+            <a href="{{ url_for('vendedores') }}">Vendedores</a>
+            <a href="{{ url_for('nosotros') }}">Nosotros</a>
+            <a href="{{ url_for('carrito') }}" class="nav-btn carrito-btn">🛒 Carrito (0)</a>
+            {% if session.get('user') %}
+            <div style="position:relative;">
+                <a href="#" id="userBtn" class="nav-btn" style="display:block;margin-top:3px;">{{ session.get('user_name') or session.get('user').split('@')[0] }}</a>
+                <div id="userDropdown" style="position:absolute;right:0;top:52px;display:none;background:transparent;padding:6px;border-radius:8px;z-index:2000;">
+                    <div style="background:white;padding:8px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12);min-width:140px;text-align:center;">
+                        <form method="post" action="{{ url_for('logout') }}">
+                            <button type="submit" class="nav-btn logout-btn" style="width:100%;padding:8px 12px;border-radius:8px;">Cerrar sesión</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="nav-btn">Ingresar</a>
+            {% endif %}
         </div>
     </nav>
+<script>
+(function(){
+  var btn = document.getElementById('userBtn');
+  if(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var dd = document.getElementById('userDropdown');
+      if(!dd) return;
+      dd.style.display = (dd.style.display === 'block') ? 'none' : 'block';
+    });
+    document.addEventListener('click', function(){ var dd = document.getElementById('userDropdown'); if(dd) dd.style.display='none'; });
+  }
+})();
+</script>
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="inicio">
         <div class="hero-badge">🌿 Marketplace 100% Sostenible</div>
         <h1>Compra con <span>proposito</span>,<br>vive con conciencia</h1>
         <p>Descubre productos ecologicos, artesanales y sostenibles de vendedores comprometidos con el planeta.</p>
         <div class="hero-buttons">
-            <a href="#" class="btn-primary">Explorar productos</a>
+            <a href="#categorias" class="btn-primary">Explorar productos</a>
             <a href="#" class="btn-secondary">Ser vendedor</a>
         </div>
     </section>
@@ -53,7 +82,7 @@
     </div>
 
     <!-- CATEGORIAS -->
-    <div class="section">
+    <div class="section" id="categorias" style="scroll-margin-top:100px;">
         <div class="section-title">
             <h2>Explora por categoria</h2>
             <p>Encuentra exactamente lo que buscas</p>
@@ -88,7 +117,7 @@
     </div>
 
     <!-- PRODUCTOS DESTACADOS -->
-    <div class="section" style="padding-top:0">
+    <div class="section" id="productos-destacados" style="padding-top:0">
         <div class="section-title">
             <h2>Productos destacados</h2>
             <p>Seleccionados por nuestra comunidad</p>
@@ -131,9 +160,10 @@
                 </div>
             </div>
         </div>
+        <div style="text-align:center;margin-top:40px;">
+            <a href="{{ url_for('productos') }}" class="btn-primary" style="text-decoration:none;display:inline-block;">Ver más productos</a>
+        </div>
     </div>
-
-    <!-- CTA BANNER -->
     <div class="cta-banner">
         <h2>Tienes productos sostenibles?</h2>
         <p>Unete a nuestra comunidad de vendedores y llega a miles de compradores conscientes.</p>
@@ -147,6 +177,39 @@
     <footer>
         <p>© 2026 <span>EcoMarket</span> · Todos los derechos reservados · Hecho con 🌿 para el planeta</p>
     </footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if(href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if(target) {
+      const targetPosition = target.getBoundingClientRect().top + window.scrollY - 100;
+      const startPosition = window.scrollY;
+      const distance = targetPosition - startPosition;
+      const duration = 1000; // 1 segundo para scroll más lento
+      let start = null;
+      
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+      }
+      
+      function animation(currentTime) {
+        if (start === null) start = currentTime;
+        const elapsed = currentTime - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = easeInOutQuad(progress);
+        window.scrollTo(0, startPosition + distance * ease);
+        if (elapsed < duration) requestAnimationFrame(animation);
+      }
+      
+      requestAnimationFrame(animation);
+    }
+  });
+});
+</script>
 
 </body>
 </html>

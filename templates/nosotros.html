@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - EcoMarket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, #1a3a1a 0%, #2e6b2e 50%, #4caf50 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .about-hero h1 { font-size: 2.8rem; margin-bottom: 16px; }
+        .about-hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; opacity: 0.9; }
+        
+        .about-content { max-width: 900px; margin: 60px auto; padding: 0 40px; }
+        .about-section { margin-bottom: 50px; }
+        .about-section h2 { color: #1a3a1a; font-size: 1.8rem; margin-bottom: 16px; }
+        .about-section p { color: #5a7a5a; font-size: 1.05rem; line-height: 1.8; margin-bottom: 12px; }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+        .feature-box {
+            background: #e8f5e9;
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid #4caf50;
+        }
+        .feature-box h3 { color: #2e7d32; margin-bottom: 8px; }
+        .feature-box p { color: #5a7a5a; margin: 0; }
+        
+        .status-badge {
+            display: inline-block;
+            background: #fff3e0;
+            color: #e65100;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">Eco<span>Market</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}#inicio">Inicio</a>
+            <a href="{{ url_for('index') }}#categorias">Categorias</a>
+            <a href="{{ url_for('index') }}#productos-destacados">Productos</a>
+            <a href="{{ url_for('vendedores') }}">Vendedores</a>
+            <a href="{{ url_for('nosotros') }}">Nosotros</a>
+            <a href="{{ url_for('carrito') }}" class="nav-btn carrito-btn">🛒 Carrito (0)</a>
+            {% if session.get('user') %}
+            <div style="position:relative;">
+                <a href="#" id="userBtn" class="nav-btn" style="display:block;margin-top:3px;">{{ session.get('user_name') or session.get('user').split('@')[0] }}</a>
+                <div id="userDropdown" style="position:absolute;right:0;top:52px;display:none;background:transparent;padding:6px;border-radius:8px;z-index:2000;">
+                    <div style="background:white;padding:8px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12);min-width:140px;text-align:center;">
+                        <form method="post" action="{{ url_for('logout') }}">
+                            <button type="submit" class="nav-btn logout-btn" style="width:100%;padding:8px 12px;border-radius:8px;">Cerrar sesión</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="nav-btn">Ingresar</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="about-hero">
+        <h1>Sobre EcoMarket</h1>
+        <p>Conectando compradores conscientes con vendedores sostenibles para crear un futuro más verde</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="about-content">
+        
+        <div class="about-section">
+            <h2>¿Qué es EcoMarket?</h2>
+            <p>EcoMarket es un marketplace innovador 100% sostenible dedicado a conectar a consumidores conscientes con vendedores comprometidos con el planeta. Nuestro objetivo es hacer más accesibles los productos ecológicos, artesanales y de comercio justo a través de una plataforma digital intuitiva y amigable.</p>
+            <p>Creemos que cada compra es una oportunidad para marcar la diferencia. Por eso, nos enfocamos en ofrecer productos de calidad que respeten el medio ambiente y apoyen a pequeños productores locales.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>Nuestra Misión</h2>
+            <p>Democratizar el acceso a productos sostenibles y conectar a una comunidad global de personas que valoran la calidad, la ética y el impacto ambiental positivo de sus compras.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>Nuestros Valores</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>🌍 Sostenibilidad</h3>
+                    <p>Comprometidos con reducir la huella de carbono en cada transacción y compensar nuestro impacto ambiental.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🤝 Comunidad</h3>
+                    <p>Apoyamos a pequeños vendedores locales y artesanos, generando oportunidades económicas reales.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>✨ Calidad</h3>
+                    <p>Cada producto es verificado para garantizar que cumple con nuestros estrictos estándares de sostenibilidad.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🔍 Transparencia</h3>
+                    <p>Sabemos exactamente de dónde viene cada producto y cuál es el impacto de su producción.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>💡 Innovación</h3>
+                    <p>Constantemente mejoramos nuestra plataforma para ofrecer la mejor experiencia sostenible.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🌱 Futuro</h3>
+                    <p>Construimos un marketplace que inspira a las próximas generaciones a comprar con propósito.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Estado del Proyecto</h2>
+            <div class="status-badge">🚀 EN DESARROLLO (MVP)</div>
+            <p>EcoMarket se encuentra actualmente en fase de desarrollo y prueba. Estamos trabajando constantemente para mejorar la plataforma, agregar nuevas funcionalidades y expandir nuestro catálogo de productos sostenibles.</p>
+            <p>Como proyecto en desarrollo, valoramos tu feedback y sugerencias para crear la mejor experiencia posible.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>Lo que viene próximamente</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>Sistema de Pagos</h3>
+                    <p>Integración segura de múltiples opciones de pago incluyendo criptomonedas ecológicas.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Perfiles de Vendedor</h3>
+                    <p>Permite a vendedores crear tiendas personalizadas y gestionar sus productos.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Sistema de Reseñas</h3>
+                    <p>Comunidad de compradores verificados compartiendo sus experiencias y recomendaciones.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Seguimiento Ambiental</h3>
+                    <p>Datos sobre el impacto ambiental de cada compra y carbono compensado.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>App Móvil</h3>
+                    <p>Aplicaciones nativas para iOS y Android con experiencia optimizada.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section" style="background:#e8f5e9;padding:30px;border-radius:12px;">
+            <h2>Únete a la Revolución Sostenible</h2>
+            <p style="color:#1a3a1a;">Somos más que un marketplace; somos una comunidad comprometida con crear un impacto positivo. Ya sea como comprador o vendedor, tu participación en EcoMarket es un paso hacia un futuro más sostenible.</p>
+            <div style="margin-top:20px;">
+                <a href="{{ url_for('index') }}#productos-destacados" class="btn-primary" style="text-decoration:none;display:inline-block;margin-right:12px;">Explorar productos</a>
+                <a href="{{ url_for('register') }}" class="btn-secondary" style="text-decoration:none;display:inline-block;">Registrarse</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>EcoMarket</span> · Todos los derechos reservados · Hecho con 🌿 para el planeta</p>
+    </footer>
+
+<script>
+var btn = document.getElementById('userBtn');
+if(btn){
+  btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); var dd=document.getElementById('userDropdown'); if(dd) dd.style.display=(dd.style.display==='block')?'none':'block'; });
+  document.addEventListener('click', function(){ var dd=document.getElementById('userDropdown'); if(dd) dd.style.display='none'; });
+}
+</script>
+
+</body>
+</html>
